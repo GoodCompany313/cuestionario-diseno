@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Anton&family=Montserrat:wght@800&family=Nunito:wght@800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energetic but calm coach; short, friendly, Mexican Spanish (tú)
+   IDEA: a trainer's intake card — one step at a time, like sets on a plan
+   PICTURE: tiny phone mock-ups they tap to choose; palettes shown as mini screens
+   COLOUR and TYPE: off-white / deep charcoal, one hot orange accent; Archivo 800 + Archivo
+   LAYOUT: one calm 680px column, sticky progress bar, big tap targets */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#131313);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#141414,#f1f0ec);--soft:light-dark(#5d5b55,#a9a7a1);--line:light-dark(#e2dfd7,#2e2e2e);--mute:light-dark(#e4e2dc,#353535);--acc:light-dark(#f04a1a,#ff6a3d);--accInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,7vw,50px)}h2{font-size:clamp(28px,5vw,36px)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.topin{max-width:680px;margin:auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;height:6px;border-radius:9px;background:var(--mute);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .35s}
+main{max-width:680px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 120px}
+.lead{color:var(--soft);font-size:17px;margin:0 0 28px}
+.q{padding:22px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0;padding-top:4px}
+.ql{font-size:19px;font-weight:600;margin:0 0 4px;line-height:1.3}.qh{margin:0 0 4px;color:var(--soft);font-size:15px}
+.ql+.chips,.ql+.in,.ql+.grid,.ql+.sls,.ql+.mxs{margin-top:12px}.qh+*{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);text-align:start;line-height:1.3}
+.chip.on,.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.in:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.in::placeholder{color:var(--soft);opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:start;position:relative}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.card.on::after{content:"✓";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:800;font-size:14px}
+.card b{font-weight:600;line-height:1.25}.card small{color:var(--soft);font-size:13px;line-height:1.35}
+.pv{display:flex;flex-direction:column;gap:6px;height:96px;border-radius:10px;padding:12px;overflow:hidden}
+.pv i{display:block;height:22px;border-radius:6px;width:70%}.pv u{display:block;height:7px;border-radius:4px;opacity:.85}
+.pv em{width:22px;height:22px;border-radius:50%;margin-top:auto;align-self:flex-end}
+.sw{display:flex;gap:4px}.sw i{flex:1;height:12px;border-radius:3px;border:1px solid #8884}
+.fs{font-size:26px;line-height:1.1;padding:14px 4px 6px;overflow-wrap:anywhere}
+.ph{width:100%;max-width:150px;margin:auto;aspect-ratio:9/16;border:2px solid var(--ink);border-radius:18px;padding:12px 9px;display:flex;flex-direction:column;gap:6px;background:var(--card);overflow:hidden}
+.ph i{display:block;flex:none;border-radius:4px;background:var(--mute)}.ph .a{background:var(--acc)}.ph .k{background:var(--ink)}
+.ph .r{display:flex;gap:4px;align-items:center;flex:none}.ph .r i{flex:1}
+.ph .g{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ph .bars{display:flex;align-items:flex-end;gap:4px;height:56px;flex:none}.ph .bars i{flex:1}
+.ph .ring{width:64px;height:64px;border-radius:50%;border:7px solid var(--acc);margin:10px auto 4px;background:none}
+.ph .play{position:relative;display:grid;place-items:center}.ph .play::after{content:"";border-left:12px solid #fff;border-block:8px solid transparent;margin-left:3px}
+.sls{display:grid;gap:18px}.sl{display:grid;gap:4px}.sl div{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.sl input{width:100%;height:44px;accent-color:var(--acc)}.sl small{color:var(--soft);font-size:13px}
+.mxs{display:grid;gap:10px}.mx{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.mx p{margin:0 0 8px;font-weight:600;line-height:1.3}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:14px;padding:6px 4px;line-height:1.2}
+.nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+.navin{max-width:680px;margin:auto;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.btn{min-height:50px;padding:0 22px;border-radius:14px;border:0;font-weight:800;font-size:17px;background:var(--acc);color:var(--accInk);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.navin .btn:last-child{flex:1}
+.fan{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);margin:30px 0 34px;padding:10px 0}
+.fan .ph{max-width:clamp(92px,26vw,140px);box-shadow:0 18px 30px -18px #0007}
+.fan .ph:nth-child(1){transform:rotate(-7deg) translateY(10px)}.fan .ph:nth-child(3){transform:rotate(7deg) translateY(10px)}
+.fan .ph:nth-child(2){--acc:#2f6bff}.fan .ph:nth-child(3){--acc:#10a374}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--soft);font-size:15px;margin:0 0 8px;padding:0;list-style:none}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+.out{width:100%;min-height:220px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.acts .btn{flex:1 1 220px}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin"><span id="cnt">Inicio</span><div class="bar"><i id="prog"></i></div></div></div>
+<main id="m"></main>
+<div class="nav"><div class="navin" id="nav"></div></div>
+<script>
+{
+const P=[
+ {n:'Fuerza',c:['#0f0f10','#e3262e','#ffffff','#8a8a8a']},
+ {n:'Eléctrico',c:['#0b1020','#2f6bff','#ffffff','#00e0c6']},
+ {n:'Fresco',c:['#ffffff','#10b981','#0f172a','#fde68a']},
+ {n:'Premium',c:['#111111','#c9a44c','#f4f1ea','#3a3a3a']},
+ {n:'Energía cálida',c:['#fff7ed','#ff6b1a','#1c1917','#facc15']},
+ {n:'Bienestar',c:['#f4f1ec','#8aa399','#2e3a35','#d9a77f']},
+ {n:'Urbano',c:['#e9e9e6','#1e1e1e','#111111','#c6f432']},
+ {n:'Rosa poder',c:['#1a1020','#ff3d8b','#ffffff','#7c3aed']}];
+const F=[
+ {n:'Fuerte y condensada',f:"Anton,Impact,sans-serif"},
+ {n:'Moderna y limpia',f:"Montserrat,sans-serif;font-weight:800"},
+ {n:'Amigable y redonda',f:"Nunito,sans-serif;font-weight:800"},
+ {n:'Elegante',f:"'Playfair Display',Georgia,serif;font-weight:700"},
+ {n:'Tecnológica',f:"'Space Grotesk',sans-serif;font-weight:700"},
+ {n:'Urbana, a mano',f:"'Permanent Marker',cursive"}];
+const b=(h,w,c)=>`<i class="${c||''}" style="height:${h}px;width:${w||100}%"></i>`;
+const row=(...x)=>`<span class="r">${x.join('')}</span>`;
+const MK={
+ dia:b(7,55,'k')+b(5,35)+`<i class="a play" style="height:78px;margin-top:4px"></i>`+b(7,80)+row(b(26),b(26))+b(7,90)+b(7,60),
+ biblio:b(7,55,'k')+b(16,100)+`<span class="g">${b(40).repeat(2)+b(40,100,'a')+b(40).repeat(3)}</span>`,
+ prog:b(7,55,'k')+row(b(34),b(34))+`<span class="bars">${[30,45,38,60,52,80].map((h,i)=>`<i class="${i==5?'a':''}" style="height:${h}%"></i>`).join('')}</span>`+b(7,90)+b(7,70),
+ cal:b(7,55,'k')+row(...[0,1,2,3,4,5,6].map(i=>`<i class="${i==2?'a':''}" style="height:14px;border-radius:50%"></i>`))+[0,1,2,3].map(()=>row(b(22,22,'k'),b(8))).join(''),
+ vid:`<i class="k play" style="height:84px"></i>`+b(7,60)+[0,1,2,3].map(()=>row(b(20,20),b(7))).join(''),
+ lista:b(7,55,'k')+[0,1,2,3,4,5].map(i=>row(`<i style="height:8px;flex:3"></i>`,b(16,0,i==0?'a':''),b(16),b(16))).join(''),
+ paso:b(5,40)+`<i class="ring"></i>`+b(9,70)+b(6,50)+`<i class="a" style="height:30px;margin-top:auto;border-radius:9px"></i>`,
+ tarj:b(7,55,'k')+row(`<i class="a" style="height:150px;flex:5"></i>`,`<i style="height:130px;flex:1"></i>`)+row(b(6,0,'k'),b(6),b(6),b(6))};
+const ph=k=>`<span class="ph" aria-hidden="true">${MK[k]}</span>`;
+const S=[
+ {t:'Tu proyecto',d:'Lo básico para entender de qué se trata.',q:[
+  {id:'nombre',k:'text',s:'Nombre del proyecto',l:'¿Ya tiene nombre? Escríbelo aquí',ph:'Déjalo vacío si todavía no tiene'},
+  {id:'frase',k:'area',s:'En una frase',l:'Descríbelo en una frase',ph:'Ej. Rutinas guiadas para entrenar en el gym o en casa'},
+  {id:'tipo',k:'one',s:'Tipo',l:'¿Es para un gimnasio físico o es 100% en línea?',o:['Complemento de un gimnasio físico','Solo en línea','Las dos cosas']},
+  {id:'para',k:'many',s:'Para quién',l:'¿Para quién es?',h:'Elige todas las que apliquen.',o:['Principiantes','Nivel intermedio','Avanzados / atletas','Mujeres','Hombres','Adultos mayores','Entrenar en casa','Bajar de peso','Ganar músculo']},
+  {id:'cuantos',k:'one',s:'Miembros al inicio',l:'¿Cuántos miembros esperas al inicio?',o:['Menos de 50','50 a 200','200 a 1,000','Más de 1,000']}]},
+ {t:'El estilo',d:'Cómo quieres que se sienta la app cuando alguien la abre.',q:[
+  {id:'palabras',k:'many',max:3,s:'Palabras',l:'Elige 3 palabras que describan el estilo',h:'Máximo 3. Si eliges otra, se quita la primera.',o:['Energético','Minimalista','Premium','Rudo / intenso','Amigable','Motivador','Tranquilo','Moderno','Deportivo','Divertido','Profesional','Femenino']},
+  {id:'escala',k:'slide',s:'Balance',l:'Mueve cada barra hacia donde te late más',h:'Si la dejas sin mover, no cuenta como respuesta.',o:[['Oscuro','Claro'],['Minimalista','Mucha información'],['Serio','Divertido'],['Exclusivo','Accesible'],['Intenso','Relajado']]}]},
+ {t:'Colores',d:'No tiene que ser exacto. Elige lo que más se acerque a lo que imaginas.',q:[
+  {id:'paleta',k:'pal',max:2,s:'Paletas',l:'¿Cuál de estas combinaciones te gusta más?',h:'Puedes elegir hasta 2.'},
+  {id:'marca',k:'text',s:'Colores de marca',l:'¿Ya tienes colores de marca? Escríbelos',ph:'Ej. negro y dorado, o códigos como #E3262E'},
+  {id:'nocolor',k:'text',s:'Colores que NO',l:'¿Hay algún color que NO quieras?',ph:'Ej. nada de rosa, nada de verde'}]},
+ {t:'Logo y letras',d:'La personalidad de los textos y títulos.',q:[
+  {id:'logo',k:'one',s:'Logo',l:'¿Ya tienes logo?',o:['Sí, y está listo','Sí, pero quiero renovarlo','No tengo']},
+  {id:'letra',k:'font',max:2,s:'Tipo de letra',l:'¿Qué estilo de letra te gusta para los títulos?',h:'Puedes elegir hasta 2.'}]},
+ {t:'Pantalla de inicio',d:'Lo primero que ve un miembro al abrir la app.',q:[
+  {id:'inicio',k:'mock',s:'Pantalla de inicio',l:'¿Qué debería ver primero?',o:[
+   {n:'La rutina del día',d:'Un botón grande para empezar a entrenar hoy',m:'dia'},
+   {n:'Biblioteca de rutinas',d:'Todas las rutinas y videos para elegir',m:'biblio'},
+   {n:'Mi progreso',d:'Estadísticas y avances del miembro',m:'prog'},
+   {n:'Programa por semanas',d:'Calendario con lo que toca cada día',m:'cal'}]},
+  {id:'inicioOtro',k:'text',s:'Otra idea para el inicio',l:'¿Otra idea? Descríbela',ph:'Opcional'}]},
+ {t:'Las rutinas',d:'Cómo se ve un entrenamiento cuando el miembro lo abre.',q:[
+  {id:'rutina',k:'mock',s:'Vista de rutina',l:'¿Cuál se parece más a lo que imaginas?',o:[
+   {n:'Video grande arriba',d:'El video manda; abajo la lista de ejercicios',m:'vid'},
+   {n:'Lista con series y repeticiones',d:'Tipo tabla, para anotar pesos y reps',m:'lista'},
+   {n:'Paso a paso',d:'Un ejercicio por pantalla con temporizador',m:'paso'},
+   {n:'Tarjetas deslizables',d:'Deslizas de un ejercicio al siguiente',m:'tarj'}]}]},
+ {t:'El contenido',d:'Qué vas a subir y cada cuánto. Esto define cómo se organiza todo.',q:[
+  {id:'contenido',k:'many',s:'Contenido',l:'¿Qué tipo de contenido vas a subir?',h:'Elige todas las que apliquen.',o:['Videos de ejercicios','Rutinas escritas','Programas por semanas','PDFs o guías','Fotos','Planes de alimentación','Clases en vivo','Retos']},
+  {id:'listo',k:'one',s:'Contenido listo',l:'¿Ya tienes contenido listo?',o:['Sí, bastante','Algo','Todavía lo voy a crear']},
+  {id:'quien',k:'one',s:'Quién sube',l:'¿Quién va a subir el contenido?',o:['Yo','Un equipo de entrenadores','Necesito ayuda con eso']},
+  {id:'frec',k:'one',s:'Frecuencia',l:'¿Cada cuánto agregarías contenido nuevo?',o:['Cada semana','Cada mes','De vez en cuando','Se sube todo una sola vez']},
+  {id:'perso',k:'one',s:'Rutinas',l:'¿Todos los miembros ven las mismas rutinas?',o:['Sí, todos lo mismo','Según su nivel u objetivo','Personalizadas para cada quien']}]},
+ {t:'Funciones',d:'Marca qué tan importante es cada cosa para ti.',q:[
+  {id:'func',k:'mx',s:'Funciones',l:'¿Qué debe poder hacer un miembro?',o:['Anotar pesos y repeticiones','Ver su progreso en gráficas','Subir fotos de progreso','Temporizador de descanso','Calendario o programa por semanas','Ver planes de alimentación','Contactar al entrenador (WhatsApp o chat)','Comunidad / comentarios entre miembros','Retos y medallas','Recordatorios y notificaciones','Reservar clases','Perfil con peso y metas']}]},
+ {t:'Acceso de miembros',d:'Como los pagos son por fuera de la app, solo necesito saber cómo quieres dar y quitar el acceso.',q:[
+  {id:'acceso',k:'one',s:'Cómo dar acceso',l:'¿Cómo quieres dar acceso a un miembro nuevo?',o:['Yo apruebo a cada persona','Les doy un código de acceso','Yo creo la cuenta y les mando su usuario','No sé, recomiéndame']},
+  {id:'baja',k:'one',s:'Si deja de pagar',l:'¿Qué pasa cuando alguien deja de pagar?',o:['Yo lo desactivo a mano','Que el acceso venza solo en una fecha','No sé, recomiéndame']},
+  {id:'niveles',k:'one',s:'Niveles',l:'¿Habrá distintos niveles de membresía?',o:['No, un solo acceso','Sí, 2 o más niveles','Todavía no sé']},
+  {id:'nivelesTxt',k:'area',s:'Qué incluye cada nivel',l:'Si hay niveles, ¿qué incluye cada uno?',ph:'Ej. Básico: rutinas. Premium: rutinas + plan de alimentación'},
+  {id:'publico',k:'one',s:'Lo que ve un no-miembro',l:'¿Qué ve alguien que todavía no es miembro?',o:['Solo la pantalla para iniciar sesión','Una página con información y contacto','Algo de contenido gratis de muestra']}]},
+ {t:'Detalles',d:'Últimos detalles técnicos, muy rápidos.',q:[
+  {id:'disp',k:'one',s:'Dispositivo',l:'¿Desde dónde la usarán más?',o:['Celular','Computadora','Las dos por igual']},
+  {id:'idioma',k:'one',s:'Idioma',l:'¿En qué idioma?',o:['Solo español','Español e inglés']},
+  {id:'icono',k:'one',s:'Ícono en el celular',l:'¿Quieres que se pueda guardar como ícono en la pantalla del celular?',o:['Sí, que parezca app','No es necesario']}]},
+ {t:'Referencias y contacto',d:'Lo que más me ayuda: ejemplos reales de cosas que te gustan.',q:[
+  {id:'gusta',k:'area',s:'Apps o sitios que le gustan',l:'¿Qué apps o páginas te gustan? ¿Qué te gusta de ellas?',ph:'Ej. Me gusta Nike Training porque los videos se ven muy limpios'},
+  {id:'nogusta',k:'area',s:'Lo que no le gusta',l:'¿Hay algo que hayas visto y NO te guste?',ph:'Opcional'},
+  {id:'extra',k:'area',s:'Algo más',l:'¿Algo más que deba saber?',ph:'Opcional'},
+  {id:'quienes',k:'text',s:'Respondió',l:'Tu nombre',ph:'Para saber de quién son las respuestas'}]}];
+const Q={};S.forEach(s=>s.q.forEach(q=>Q[q.id]=q));
+const LV=['Indispensable','Estaría bien','No'];
+let A={},n=0;
+try{A=JSON.parse(localStorage.getItem('cq-gym')||'{}')||{};n=+localStorage.getItem('cq-gym-n')||0}catch(e){}
+const save=()=>{try{localStorage.setItem('cq-gym',JSON.stringify(A));localStorage.setItem('cq-gym-n',n)}catch(e){}};
+const names=q=>q.k=='pal'?P.map(p=>p.n):q.k=='font'?F.map(f=>f.n):q.k=='mock'?q.o.map(o=>o.n):q.o;
+const has=(q,v)=>Array.isArray(A[q.id])?A[q.id].includes(v):A[q.id]===v;
+const on=(q,v)=>has(q,v)?' on':'';
+const btnA=(q,i,cls,x)=>`<button type="button" class="${cls}${on(q,names(q)[i])}" data-q="${q.id}" data-i="${i}" aria-pressed="${has(q,names(q)[i])}">${x}</button>`;
+function qh(q){
+ let h=`<section class="q" id="q-${q.id}"><h3 class="ql">${q.l}</h3>${q.h?`<p class="qh">${q.h}</p>`:''}`;
+ if(q.k=='text')h+=`<input class="in" data-q="${q.id}" placeholder="${q.ph||''}" aria-label="${q.l}">`;
+ if(q.k=='area')h+=`<textarea class="in" rows="3" data-q="${q.id}" placeholder="${q.ph||''}" aria-label="${q.l}"></textarea>`;
+ if(q.k=='one'||q.k=='many')h+=`<div class="chips">${q.o.map((o,i)=>btnA(q,i,'chip',o)).join('')}</div>`;
+ if(q.k=='pal')h+=`<div class="grid">${P.map((p,i)=>btnA(q,i,'card',`<span class="pv" style="background:${p.c[0]}"><i style="background:${p.c[1]}"></i><u style="background:${p.c[2]};width:85%"></u><u style="background:${p.c[2]};width:55%"></u><em style="background:${p.c[3]}"></em></span><span class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${p.n}</b>`)).join('')}</div>`;
+ if(q.k=='font')h+=`<div class="grid">${F.map((f,i)=>btnA(q,i,'card',`<span class="fs" style="font-family:${f.f}">Entrena hoy</span><small>${f.n}</small>`)).join('')}</div>`;
+ if(q.k=='mock')h+=`<div class="grid">${q.o.map((o,i)=>btnA(q,i,'card',`${ph(o.m)}<b>${o.n}</b><small>${o.d}</small>`)).join('')}</div>`;
+ if(q.k=='slide')h+=`<div class="sls">${q.o.map((p,r)=>`<label class="sl"><div><span>${p[0]}</span><span>${p[1]}</span></div><input type="range" min="1" max="5" step="1" data-q="${q.id}" data-r="${r}" aria-label="${p[0]} a ${p[1]}"><small id="sv-${r}"></small></label>`).join('')}</div>`;
+ if(q.k=='mx'){const v=A[q.id]||{};h+=`<div class="mxs">${q.o.map((o,r)=>`<div class="mx"><p>${o}</p><div class="seg">${LV.map((l,i)=>`<button type="button" class="${v[o]===l?'on':''}" data-q="${q.id}" data-r="${r}" data-i="${i}" aria-pressed="${v[o]===l}">${l}</button>`).join('')}</div></div>`).join('')}</div>`}
+ return h+'</section>';
+}
+const svTxt=(q,r)=>{const v=(A[q.id]||{})[q.o[r][0]];return v==null?'Sin mover':v==3?'En medio':v<3?`Más hacia «${q.o[r][0]}»`:`Más hacia «${q.o[r][1]}»`};
+function fill(el){
+ el.querySelectorAll('.in').forEach(x=>x.value=A[x.dataset.q]||'');
+ el.querySelectorAll('input[type=range]').forEach(x=>{const q=Q[x.dataset.q],r=+x.dataset.r,v=(A[q.id]||{})[q.o[r][0]];x.value=v||3;document.getElementById('sv-'+r).textContent=svTxt(q,r)});
+}
+const m=document.getElementById('m'),nav=document.getElementById('nav'),T=S.length;
+function intro(){
+ return `<h1>Diseñemos tu app de entrenamiento</h1><p class="lead">Unas preguntas rápidas para entender cómo te imaginas la app: el estilo, los colores y cómo se ve cada pantalla. Casi todo es tocar y elegir.</p>
+ <div class="fan">${ph('dia')+ph('prog')+ph('biblio')}</div>
+ <ul class="facts"><li>Unos 10 minutos</li><li>No hay respuestas incorrectas</li><li>Puedes saltar lo que no sepas</li><li>Tus respuestas se guardan en este teléfono</li></ul>`;
+}
+function summary(){
+ let t=['*Cuestionario de diseño: app de entrenamiento*'];
+ S.forEach((s,si)=>{const L=[];s.q.forEach(q=>{const v=A[q.id];if(v==null||v===''||(Array.isArray(v)&&!v.length))return;
+  if(q.k=='slide'){q.o.forEach(p=>{if(v[p[0]]!=null)L.push(`• ${p[0]} ↔ ${p[1]}: ${v[p[0]]} de 5`)});return}
+  if(q.k=='mx'){LV.forEach(l=>{const r=q.o.filter(o=>v[o]===l);if(r.length)L.push(`• ${l}: ${r.join(', ')}`)});return}
+  if(q.k=='pal'){L.push(`• ${q.s}: ${v.map(x=>{const p=P.find(p=>p.n==x);return p?`${x} (${p.c.join(' ')})`:x}).join(', ')}`);return}
+  L.push(`• ${q.s}: ${Array.isArray(v)?v.join(', '):String(v).trim()}`)});
+  if(L.length)t.push('',`*${si+1}. ${s.t}*`,...L)});
+ return t.join('\n');
+}
+const answered=()=>Object.values(Q).filter(q=>{const v=A[q.id];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)&&!(typeof v=='object'&&!Array.isArray(v)&&!Object.values(v).some(x=>x!=null))}).length;
+function render(){
+ document.getElementById('prog').style.width=(n/(T+1)*100)+'%';
+ document.getElementById('cnt').textContent=n==0?'Inicio':n>T?'Listo':`Paso ${n} de ${T}`;
+ if(n==0){m.innerHTML=intro();nav.innerHTML=`<button class="btn" id="nx">Empezar</button>`}
+ else if(n<=T){const s=S[n-1];m.innerHTML=`<h2>${s.t}</h2><p class="lead">${s.d}</p>`+s.q.map(qh).join('');fill(m);
+  nav.innerHTML=`<button class="btn ghost" id="bk">Atrás</button><button class="btn" id="nx">${n==T?'Ver resumen':'Siguiente'}</button>`}
+ else{const txt=summary();
+  m.innerHTML=`<h2>¡Listo, muchas gracias!</h2><p class="lead">Respondiste ${answered()} de ${Object.keys(Q).length} preguntas. Toca el botón verde para mandarme tus respuestas por WhatsApp: se abre con el mensaje ya escrito, solo elige mi contacto y envía.</p>
+  <div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener" style="background:#1f9d55">Enviar por WhatsApp</a><button class="btn ghost" id="cp">Copiar respuestas</button></div>
+  <p class="note" id="cpn">Si WhatsApp no abre, copia las respuestas y pégalas en un mensaje o correo.</p>
+  <textarea class="out" id="out" readonly aria-label="Resumen de respuestas"></textarea>`;
+  document.getElementById('out').value=txt;
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  nav.innerHTML=`<button class="btn ghost" id="bk">Cambiar respuestas</button>`}
+ save();
+}
+const go=d=>{n=Math.max(0,Math.min(T+1,n+d));render();window.scrollTo(0,0)};
+nav.addEventListener('click',e=>{if(e.target.id=='nx')go(1);if(e.target.id=='bk')go(n>T?-T:-1)});
+m.addEventListener('click',async e=>{
+ if(e.target.id=='cp'){const o=document.getElementById('out'),c=document.getElementById('cpn');
+  try{await navigator.clipboard.writeText(o.value);c.textContent='Copiado. Ya lo puedes pegar donde quieras.'}catch(_){o.focus();o.select();c.textContent='Selecciona el texto de abajo y cópialo.'}return}
+ const x=e.target.closest('button[data-q]');if(!x)return;
+ const q=Q[x.dataset.q],i=+x.dataset.i;
+ if(q.k=='mx'){const o=q.o[+x.dataset.r],v=A[q.id]=A[q.id]||{};v[o]=v[o]===LV[i]?null:LV[i]}
+ else{const v=names(q)[i];
+  if(q.k=='one'||q.k=='mock')A[q.id]=A[q.id]===v?null:v;
+  else{const a=A[q.id]=A[q.id]||[];const k=a.indexOf(v);if(k>-1)a.splice(k,1);else{a.push(v);if(q.max&&a.length>q.max)a.shift()}}}
+ const sec=document.getElementById('q-'+q.id),y=window.scrollY;sec.outerHTML=qh(q);
+ const ns=document.getElementById('q-'+q.id);fill(ns);window.scrollTo(0,y);
+ const f=ns.querySelector(`button[data-i="${i}"]${x.dataset.r!=null?`[data-r="${x.dataset.r}"]`:''}`);if(f)f.focus({preventScroll:true});
+ save();
+});
+const onIn=e=>{const x=e.target,q=Q[x.dataset.q];if(!q)return;
+ if(x.type=='range'){const r=+x.dataset.r,v=A[q.id]=A[q.id]||{};v[q.o[r][0]]=+x.value;document.getElementById('sv-'+r).textContent=svTxt(q,r)}
+ else A[q.id]=x.value;save()};
+m.addEventListener('input',onIn);m.addEventListener('change',onIn);
+render();
+}
+</script>
+</body>
+</html>
